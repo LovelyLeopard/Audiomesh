@@ -1,34 +1,49 @@
-# Image-Sound
+# Audiomesh
 
 ## About
-A tool that converts images into audio files and back again. This project implements image-to-sound steganography, allowing you to:
-- Convert any image file into an MP3 audio file
-- Decode the audio file back to reconstruct the original image
+A peer-to-peer communication tool that encodes messages into audio signals and transfers them over a direct wireless link. The message *is* the sound — to anyone who intercepts it, it's just noise.
 
-## How it Works
-The application works by:
-1. Reading the image pixel data (RGB values)
-2. Converting pixel values into audio frequencies/waveforms
-3. Generating an MP3 file from these audio signals
-4. Providing decoding functionality to reconstruct the image from audio
+## How It Works
+1. A message (text or image) is converted to binary
+2. Binary data is encoded into audio using FSK (Frequency Shift Keying) — 0s and 1s become distinct audio tones
+3. The resulting `.wav` file is transferred to another device over a custom protocol
+4. The receiver decodes the audio back to the original message
 
-## Implementation Options
-The project can be implemented in either:
-- **Python** (Recommended)
-  - Libraries: PIL/Pillow (image processing), PyDub (audio), NumPy (data manipulation)
-  - Easier implementation with extensive audio/image libraries
-  - Better for prototyping
+The encoding is inspired by how dial-up modems and SSTV (Slow Scan Television) work — data has always been transferable as sound.
 
-- **C++**
-  - Libraries: OpenCV (image processing), LAME/libmp3lame (MP3 encoding)
-  - Better performance for large files
-  - More complex implementation but faster execution
+## Architecture
 
-## Current Status
-🚧 Under Development
+```
+audiomesh/
+├── core/
+│   ├── encoder.py       # text/image → .wav via FSK
+│   ├── decoder.py       # .wav → text/image
+│   └── protocol.py      # custom packet framing
+├── network/
+│   ├── sender.py        # transmit encoded audio over network
+│   └── receiver.py      # listen for incoming transmissions
+├── gui/
+│   └── app.py           # PyQt5 interface
+├── assets/              # test images and sounds
+├── tests/
+└── main.py
+```
 
-## Technical Considerations
-- Image data preservation during audio conversion
-- Audio file size optimization
-- Error correction for accurate image reconstruction
-- Supported image formats and resolutions
+## Roadmap
+- [x] Project structure
+- [ ] FSK encoder — text to audio
+- [ ] FSK decoder — audio to text
+- [ ] Image encoding support
+- [ ] Custom TCP protocol for file transfer
+- [ ] Ad-hoc WiFi support (no router)
+- [ ] PyQt5 GUI
+
+## Stack
+- Python 3
+- numpy / scipy — signal generation and processing
+- Pillow — image handling
+- PyDub — audio export
+- PyQt5 — GUI
+
+## Status
+Under Development
